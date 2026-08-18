@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Create Task - To-Do App{% endblock %}
+
+{% block content %}
+
+<section class="create-task-page">
+
+    <div class="create-task-card">
+
+        <!-- Header -->
+        <div class="create-task-header">
+
+            <div class="create-task-icon">
+                ✓
+            </div>
+
+            <div>
+                <h1>Create New Task</h1>
+                <p>Add a new task to your daily to-do list.</p>
+            </div>
+
+        </div>
+
+
+        <!-- Form -->
+        <form
+            method="POST"
+            action="{{ url_for('create_task') }}"
+            class="task-form"
+        >
+
+            <!-- Title -->
+            <div class="form-group">
+
+                <label for="title">
+                    Task Title
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Complete Flask project"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="6"
+                    placeholder="Describe your task..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- Status -->
+            <div class="form-group">
+
+                <label for="status">
+                    Status
+                </label>
+
+                <select
+                    id="status"
+                    name="status"
+                    required
+                >
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="In-progress">
+                        In-progress
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                    <option value="Postponed">
+                        Postponed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="task-form-buttons">
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="cancel-task-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="create-task-btn"
+                >
+                    Create Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
